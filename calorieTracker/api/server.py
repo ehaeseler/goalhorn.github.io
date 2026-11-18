@@ -266,7 +266,7 @@ def make_graph(current_user: Annotated[User, Depends(get_current_active_user)], 
     timeinfo = graph_time_zone.timezone
     timezone = ZoneInfo(timeinfo)
     current_date = datetime.now(timezone).date()
-    initialDate = current_date.today()-timedelta(days=6)
+    initialDate = current_date-timedelta(days=6)
     calorie_list = []
 
     for i in range(7):
