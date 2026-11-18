@@ -84,6 +84,9 @@ class FoodData(BaseModel):
     calories: int = Field(gt=0)
     timezone: str
 
+class GraphTimeZone (BaseModel):
+    timezone: str
+
 def verify_password(plain_password, hashed_password):
     return password_hash.verify(plain_password, hashed_password)
 
@@ -255,12 +258,15 @@ def change_profile(current_user: Annotated[User, Depends(get_current_active_user
 
     return {"success": True, "access_token": new_token if field == "username" else None}
 
-@app.get("/graph")
-def make_graph(current_user: Annotated[User, Depends(get_current_active_user)]):
+@app.post("/graph")
+def make_graph(current_user: Annotated[User, Depends(get_current_active_user)], graph_time_zone: GraphTimeZone):
     cur = get_conn().cursor()
     uid = current_user.user_id
     date_list = []
-    initialDate = date.today()-timedelta(days=6)
+    timeinfo = graph_time_zone.timezone
+    timezone = ZoneInfo(timeinfo)
+    current_date = datetime.now(timezone).date()
+    initialDate = current_date.today()-timedelta(days=6)
     calorie_list = []
 
     for i in range(7):

@@ -93,9 +93,11 @@ function Dashboard({user, isLoading}) {
     async function handleChart() {
         let maxCalories = 0;
         const token = sessionStorage.getItem("token")
+        const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
         const res = await fetch ("https://ehaeseler-github-io.onrender.com/graph",
             {
-                method: "GET", headers: {"Content-Type": "application/json", "Authorization" : `Bearer ${token}`}
+                method: "POST", headers: {"Content-Type": "application/json", "Authorization" : `Bearer ${token}`},
+                body: JSON.stringify({"timezone": timezone})
             }
         )
         const data2 = await res.json();
